@@ -5,7 +5,18 @@
     "course": "Control Systems Engineering",
     "level": "Undergraduate",
     "url": "https://isaac-mwondi.github.io/Control-Systems-3D-Book/",
-    "updated_at": "2026-12"
+    "updated_at": "2026-12",
+    "description": "Model dynamic systems, analyse stability and design controllers through guided explanations and interactive demonstrations.",
+    "category": "Engineering",
+    "icon": "⌁",
+    "accent": "teal",
+    "topics": [
+      "Modelling",
+      "Stability",
+      "Compensation",
+      "Response"
+    ],
+    "duration": "Self-paced"
   },
   {
     "id": "electrical-engineering-principles",
@@ -13,7 +24,18 @@
     "course": "Electrical Engineering Principles",
     "level": "Undergraduate",
     "url": "https://isaac-mwondi.github.io/Electrical-Engineering-Principles-Interactive-Book/",
-    "updated_at": "2026-12"
+    "updated_at": "2026-12",
+    "description": "Build strong foundations in electrical quantities, DC and AC circuits, magnetism, electrostatics and transformers.",
+    "category": "Electrical",
+    "icon": "ϟ",
+    "accent": "clay",
+    "topics": [
+      "DC circuits",
+      "AC theory",
+      "Magnetism",
+      "Transformers"
+    ],
+    "duration": "8 units"
   },
   {
     "id": "circuits-and-electronics-i",
@@ -21,6 +43,17 @@
     "course": "Circuits and Electronics I",
     "level": "Undergraduate",
     "url": "https://isaac-mwondi.github.io/Circuits---Electronics-I/",
-    "updated_at": "2026-12"
+    "updated_at": "2026-12",
+    "description": "Learn circuit fundamentals, electrical measurements and the practical analysis techniques used in electronics.",
+    "category": "Electrical",
+    "icon": "◉",
+    "accent": "gold",
+    "topics": [
+      "Circuit laws",
+      "Analysis",
+      "Measurements",
+      "Electronics"
+    ],
+    "duration": "Undergraduate"
   }
 ]

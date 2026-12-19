@@ -1,187 +1,244 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Interactive Engineering Library</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <meta name="description" content="An interactive learning hub for engineering and technical courses.">
+  <title>Imara Learning — Interactive Technical Library</title>
   <style>
-    :root {
-      --bg: #f7f8fa;
-      --card: #ffffff;
-      --text: #14181f;
-      --muted: #526071;
-      --border: #d9e0e8;
-      --accent: #0f4c81;
+    :root{
+      --paper:#fbfaf6;--white:#fff;--ink:#172b2d;--muted:#687777;
+      --line:#e7e9e4;--teal:#174e50;--teal2:#23696a;--clay:#b65b36;
+      --gold:#d49a42;--soft:#f1f4ef;--shadow:0 12px 34px rgba(24,48,45,.07);
+      --radius:20px;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
-    header { margin-bottom: 1.5rem; }
-    h1 { margin: 0 0 0.25rem; font-size: 1.75rem; }
-    .subtitle { margin: 0; color: var(--muted); }
-    .controls {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.5rem;
-    }
-    input, select {
-      padding: 0.6rem 0.8rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-    input { flex: 1 1 240px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 1rem;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; }
-    .title { margin: 0 0 0.5rem; font-size: 1.1rem; }
-    .footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-    a.btn {
-      text-decoration: none;
-      background: var(--accent);
-      color: #fff;
-      padding: 0.5rem 0.85rem;
-      border-radius: 8px;
-      font-weight: 600;
-    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input,select{font:inherit}
+    button,a{-webkit-tap-highlight-color:transparent}
+    a{color:inherit}
+    .topline{height:7px;background:repeating-linear-gradient(135deg,var(--teal) 0 12px,var(--gold) 12px 18px,var(--clay) 18px 24px,var(--paper) 24px 30px)}
+    .shell{width:min(1180px,calc(100% - 44px));margin:auto}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:850;letter-spacing:-.04em;font-size:20px}
+    .brand-mark{width:39px;height:39px;border-radius:13px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:23px;position:relative;overflow:hidden}
+    .brand-mark:after{content:"";position:absolute;inset:auto 0 0;height:5px;background:repeating-linear-gradient(90deg,var(--gold) 0 6px,var(--clay) 6px 12px)}
+    .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;margin-top:-3px}
+    .nav-right{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:13px}
+    .nav-link{text-decoration:none;font-weight:650}.nav-link:hover{color:var(--teal)}
+    .hero{padding:58px 0 42px;display:grid;grid-template-columns:1.2fr .8fr;gap:42px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:850;color:var(--clay)}
+    .eyebrow:before{content:"";width:24px;height:2px;background:var(--gold)}
+    h1{font-size:clamp(38px,5.4vw,66px);line-height:1.02;letter-spacing:-.065em;margin:15px 0 18px;max-width:690px}
+    h1 em{font-family:Georgia,serif;font-weight:500;color:var(--teal2)}
+    .hero-copy{max-width:590px;color:var(--muted);font-size:17px;margin:0 0 25px}
+    .hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .primary{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:12px 19px;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;gap:9px;cursor:pointer;box-shadow:0 6px 16px #174e5022}
+    .primary:hover{background:#103d3f;transform:translateY(-1px)}
+    .text-action{color:var(--teal);font-weight:750;text-decoration:none;padding:10px}
+    .hero-art{min-height:300px;position:relative;display:grid;place-items:center}
+    .art-panel{width:min(100%,390px);height:285px;border:1px solid #dce4dc;border-radius:25px;background:linear-gradient(145deg,#f2f5ef,#fff 68%);box-shadow:var(--shadow);position:relative;overflow:hidden;padding:24px}
+    .art-panel:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#174e5010 1px,transparent 1px);background-size:13px 13px;pointer-events:none}
+    .pattern{height:17px;background:repeating-linear-gradient(135deg,var(--teal) 0 9px,transparent 9px 13px,var(--clay) 13px 18px,transparent 18px 23px,var(--gold) 23px 28px,transparent 28px 33px);opacity:.95;border-radius:3px}
+    .art-label{position:relative;margin-top:26px;color:var(--clay);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:850}
+    .art-title{position:relative;font:700 29px/1.08 Georgia,serif;max-width:240px;margin:9px 0;color:var(--teal)}
+    .art-note{position:relative;font-size:12px;color:var(--muted)}
+    .floating{position:absolute;right:-7px;bottom:27px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 15px;box-shadow:var(--shadow);font-size:12px;color:var(--muted)}
+    .floating strong{display:block;color:var(--ink);font-size:17px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:5px 0 42px}
+    .stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 18px}
+    .stat strong{font-size:23px;letter-spacing:-.04em;display:block;color:var(--teal)}
+    .stat span{font-size:12px;color:var(--muted)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 18px}
+    h2{font-size:26px;letter-spacing:-.045em;margin:0}
+    .section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .library{padding:9px 0 70px}
+    .tools{display:flex;gap:10px;flex-wrap:wrap;margin:21px 0 20px}
+    .search-wrap{position:relative;flex:1 1 270px}
+    .search-wrap span{position:absolute;left:14px;top:10px;color:#81908d;font-size:19px}
+    input,select{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;color:var(--ink);outline:none}
+    input{padding-left:42px}
+    input:focus,select:focus{border-color:#6b9995;box-shadow:0 0 0 3px #174e5012}
+    select{width:auto;min-width:170px}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:21px}
+    .chip{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer}
+    .chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:19px;display:flex;flex-direction:column;min-height:300px;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;overflow:hidden}
+    .card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d4dfd7}
+    .card-top{display:flex;align-items:center;justify-content:space-between}
+    .book-icon{height:47px;width:47px;border-radius:15px;display:grid;place-items:center;font-size:25px;background:#edf3ee;color:var(--teal)}
+    .card[data-accent="clay"] .book-icon{background:#fbefe9;color:var(--clay)}
+    .card[data-accent="gold"] .book-icon{background:#faf3e6;color:#9a6a1e}
+    .level{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800}
+    .card h3{font-size:18px;line-height:1.22;letter-spacing:-.035em;margin:17px 0 8px}
+    .card p{font-size:13px;color:var(--muted);margin:0 0 15px}
+    .topics{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;margin-bottom:17px}
+    .topic{font-size:10px;color:#526b67;background:#f3f6f2;padding:5px 8px;border-radius:7px}
+    .card-foot{border-top:1px solid #eff0ec;padding-top:13px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .duration{font-size:11px;color:var(--muted)}
+    .open{font-size:12px;font-weight:800;color:var(--teal);text-decoration:none;white-space:nowrap}
+    .open:hover{text-decoration:underline}
+    .save{border:0;background:transparent;color:#81908d;cursor:pointer;font-size:19px;padding:3px 5px}
+    .save[aria-pressed="true"]{color:var(--clay)}
+    .empty{grid-column:1/-1;text-align:center;padding:45px 20px;background:#fff;border:1px dashed #d6ded7;border-radius:18px;color:var(--muted)}
+    .empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+    .callout{background:#edf2ed;border:1px solid #dfe8df;border-radius:19px;padding:22px 25px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin:4px 0 65px}
+    .callout strong{font-size:17px}.callout p{margin:3px 0 0;color:var(--muted);font-size:13px}
+    footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px}
+    .footer-brand{font-weight:800;color:var(--teal)}
+    @media(max-width:850px){.hero{grid-template-columns:1fr .75fr;gap:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:620px){.shell{width:min(100% - 30px,520px)}.nav{height:65px}.nav-right .nav-link{display:none}.hero{display:block;padding:42px 0 25px}.hero-art{min-height:235px;margin-top:25px}.art-panel{height:220px}.art-title{font-size:25px}.floating{right:0;bottom:8px}.stats{gap:8px;margin-bottom:32px}.stat{padding:12px}.stat strong{font-size:19px}.stat span{font-size:10px}.section-head{align-items:start;flex-direction:column}.grid{grid-template-columns:1fr}.card{min-height:260px}.callout{align-items:flex-start;flex-direction:column;margin-bottom:42px}footer{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>Interactive Engineering Library</h1>
-      <p class="subtitle">Proof-of-concept shelf linking standalone GitHub Pages textbooks.</p>
-    </header>
+  <div class="topline" aria-hidden="true"></div>
+  <div class="shell">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Imara Learning home">
+        <span class="brand-mark">I</span><span>imara learning<small>interactive technical library</small></span>
+      </a>
+      <div class="nav-right"><a class="nav-link" href="#library">Explore library</a><a class="nav-link" href="#about">About the hub</a></div>
+    </nav>
 
-    <div class="controls">
-      <input id="search" type="search" placeholder="Search by title or topic..." />
-      <select id="courseFilter" aria-label="Filter by course">
-        <option value="">All courses</option>
-      </select>
-    </div>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Learn it. Test it. Understand it.</div>
+          <h1>Technical learning, <em>made interactive.</em></h1>
+          <p class="hero-copy">A focused learning space for curious engineers and technical students. Explore concepts, practise problem-solving and learn by interacting with the ideas behind the equations.</p>
+          <div class="hero-actions"><a class="primary" href="#library">Explore the library <span aria-hidden="true">↗</span></a><a class="text-action" href="#about">How the hub works</a></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-panel">
+            <div class="pattern"></div>
+            <div class="art-label">The engineering series</div>
+            <div class="art-title">From first principles to practical insight.</div>
+            <div class="art-note">Read · Explore · Simulate · Practise</div>
+            <div class="pattern" style="margin-top:27px"></div>
+          </div>
+          <div class="floating"><strong id="heroCount">03</strong>interactive books available</div>
+        </div>
+      </section>
 
-    <main id="grid" class="grid"></main>
+      <section class="stats" aria-label="Library overview">
+        <div class="stat"><strong id="bookCount">—</strong><span>Interactive books</span></div>
+        <div class="stat"><strong id="courseCount">—</strong><span>Technical subjects</span></div>
+        <div class="stat"><strong id="savedCount">0</strong><span>Saved to your list</span></div>
+      </section>
+
+      <section class="library" id="library">
+        <div class="section-head">
+          <div><div class="eyebrow">Your study space</div><h2>Explore the library</h2><p>Choose a subject and continue learning at your own pace.</p></div>
+          <div id="resultCount" class="duration" aria-live="polite"></div>
+        </div>
+        <div class="tools">
+          <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search subjects, topics or keywords…" aria-label="Search the library"></label>
+          <select id="courseFilter" aria-label="Filter by subject"><option value="">All subjects</option></select>
+          <select id="sort" aria-label="Sort books"><option value="az">Title: A to Z</option><option value="recent">Recently updated</option></select>
+        </div>
+        <div class="chips" role="group" aria-label="Library views">
+          <button class="chip" type="button" data-view="all" aria-pressed="true">All books</button>
+          <button class="chip" type="button" data-view="saved" aria-pressed="false">Saved books <span id="savedChipCount"></span></button>
+        </div>
+        <div id="grid" class="grid" aria-live="polite"><div class="empty">Loading your library…</div></div>
+      </section>
+
+      <section class="callout" id="about">
+        <div><strong>Learning should be active, not passive.</strong><p>Each book is designed to connect technical theory with examples, visual explanations and interactive practice.</p></div>
+        <a class="primary" href="#library">Find a book <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+    <footer><span><span class="footer-brand">imara learning</span> · Interactive Technical Library</span><span>Built for the next generation of practical thinkers.</span></footer>
   </div>
 
   <script>
-    const API_BASE = ""; // Add your Cloudflare Worker URL in Step 3
-
-    let books = [];
-    let counts = {};
-
+    const FALLBACK_BOOKS = [{"id": "control-systems-engineering", "title": "Engineering Control Systems: Interactive 3D Book", "course": "Control Systems Engineering", "level": "Undergraduate", "url": "https://isaac-mwondi.github.io/Control-Systems-3D-Book/", "updated_at": "2026-12", "description": "Model dynamic systems, analyse stability and design controllers through guided explanations and interactive demonstrations.", "category": "Engineering", "icon": "⌁", "accent": "teal", "topics": ["Modelling", "Stability", "Compensation", "Response"], "duration": "Self-paced"}, {"id": "electrical-engineering-principles", "title": "Electrical Engineering Principles: Interactive Book", "course": "Electrical Engineering Principles", "level": "Undergraduate", "url": "https://isaac-mwondi.github.io/Electrical-Engineering-Principles-Interactive-Book/", "updated_at": "2026-12", "description": "Build strong foundations in electrical quantities, DC and AC circuits, magnetism, electrostatics and transformers.", "category": "Electrical", "icon": "ϟ", "accent": "clay", "topics": ["DC circuits", "AC theory", "Magnetism", "Transformers"], "duration": "8 units"}, {"id": "circuits-and-electronics-i", "title": "Circuits and Electronics I: Interactive Book", "course": "Circuits and Electronics I", "level": "Undergraduate", "url": "https://isaac-mwondi.github.io/Circuits---Electronics-I/", "updated_at": "2026-12", "description": "Learn circuit fundamentals, electrical measurements and the practical analysis techniques used in electronics.", "category": "Electrical", "icon": "◉", "accent": "gold", "topics": ["Circuit laws", "Analysis", "Measurements", "Electronics"], "duration": "Undergraduate"}];
     const gridEl = document.getElementById("grid");
     const searchEl = document.getElementById("search");
     const filterEl = document.getElementById("courseFilter");
+    const sortEl = document.getElementById("sort");
+    const savedKey = "imara-learning-saved-v1";
+    let books = [];
+    let view = "all";
+    let saved = new Set();
 
+    function safeText(value) {
+      return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    }
+    function loadSaved() {
+      try { saved = new Set(JSON.parse(localStorage.getItem(savedKey) || "[]")); }
+      catch { saved = new Set(); }
+    }
+    function saveSaved() {
+      try { localStorage.setItem(savedKey, JSON.stringify([...saved])); } catch {}
+      updateStats();
+    }
+    function updateStats() {
+      document.getElementById("bookCount").textContent = books.length;
+      document.getElementById("heroCount").textContent = String(books.length).padStart(2,"0");
+      document.getElementById("courseCount").textContent = new Set(books.map(b=>b.course)).size;
+      document.getElementById("savedCount").textContent = saved.size;
+      document.getElementById("savedChipCount").textContent = saved.size ? `(${saved.size})` : "";
+    }
+    function makeCard(b) {
+      const isSaved = saved.has(b.id);
+      return `<article class="card" data-accent="${safeText(b.accent || "teal")}">
+        <div class="card-top"><div class="book-icon" aria-hidden="true">${safeText(b.icon || "▤")}</div><span class="level">${safeText(b.level || "Self-paced")}</span></div>
+        <h3>${safeText(b.title)}</h3><p>${safeText(b.description || "Explore this interactive technical course and build practical understanding.")}</p>
+        <div class="topics">${(b.topics || []).slice(0,4).map(t=>`<span class="topic">${safeText(t)}</span>`).join("")}</div>
+        <div class="card-foot"><span class="duration">${safeText(b.duration || b.category || b.course)}</span>
+          <span style="display:flex;align-items:center;gap:12px"><button class="save" type="button" data-save="${safeText(b.id)}" aria-label="${isSaved?"Remove from":"Save to"} saved books" aria-pressed="${isSaved}" title="${isSaved?"Remove saved book":"Save book"}">${isSaved?"♥":"♡"}</button><a class="open" href="${safeText(b.url)}" target="_blank" rel="noopener noreferrer">Open book ↗</a></span>
+        </div>
+      </article>`;
+    }
     function render() {
       const q = searchEl.value.trim().toLowerCase();
       const course = filterEl.value;
-
-      const filtered = books.filter((b) => {
-        const matchesCourse = !course || b.course === course;
-        const matchesQuery =
-          !q ||
-          b.title.toLowerCase().includes(q) ||
-          b.course.toLowerCase().includes(q);
-        return matchesCourse && matchesQuery;
+      let result = books.filter(b => {
+        const corpus = [b.title,b.course,b.description,...(b.topics||[])].join(" ").toLowerCase();
+        return (!q || corpus.includes(q)) && (!course || b.course === course) && (view !== "saved" || saved.has(b.id));
       });
-
-      gridEl.innerHTML = filtered.map((b) => {
-        const views = counts[b.id] ?? "—";
-        return `
-          <article class="card">
-            <div>
-              <div class="meta">${b.course} · ${b.level}</div>
-              <h2 class="title">${b.title}</h2>
-            </div>
-            <div class="footer">
-              <span>Views: <strong id="views-${b.id}">${views}</strong></span>
-              <a class="btn" href="${b.url}" target="_blank" rel="noopener" data-book-id="${b.id}">
-                Open book
-              </a>
-            </div>
-          </article>
-        `;
-      }).join("") || "<p>No matching books.</p>";
+      result.sort((a,b)=>sortEl.value==="recent" ? String(b.updated_at||"").localeCompare(String(a.updated_at||"")) : a.title.localeCompare(b.title));
+      gridEl.innerHTML = result.length ? result.map(makeCard).join("") : `<div class="empty"><strong>No books found</strong>Try another search, subject or library view.</div>`;
+      document.getElementById("resultCount").textContent = `${result.length} ${result.length===1?"book":"books"} shown`;
+      updateStats();
     }
-
-    async function loadViews() {
-      if (!API_BASE || !books.length) return;
-      const ids = books.map((b) => b.id).join(",");
-      try {
-        const res = await fetch(`${API_BASE}/api/views?ids=${encodeURIComponent(ids)}`);
-        if (!res.ok) return;
-        const data = await res.json();
-        counts = data.counts || {};
-        render();
-      } catch {
-        // Keep "—" fallback if offline or slow
-      }
+    function setupFilters() {
+      const courses = [...new Set(books.map(b=>b.course))].sort();
+      courses.forEach(c=>{const opt=document.createElement("option");opt.value=c;opt.textContent=c;filterEl.appendChild(opt);});
     }
-
-    gridEl.addEventListener("click", (e) => {
-      const link = e.target.closest("a[data-book-id]");
-      if (!link || !API_BASE) return;
-      const id = link.dataset.bookId;
-      const guard = `viewed:${id}`;
-      if (sessionStorage.getItem(guard)) return;
-      sessionStorage.setItem(guard, "1");
-
-      fetch(`${API_BASE}/api/views`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id }),
-        keepalive: true
-      }).catch(() => {});
+    gridEl.addEventListener("click", e => {
+      const btn = e.target.closest("[data-save]");
+      if (!btn) return;
+      const id = btn.dataset.save;
+      saved.has(id) ? saved.delete(id) : saved.add(id);
+      saveSaved(); render();
     });
-
-    async function init() {
-      const res = await fetch("./books.json");
-      books = await res.json();
-
-      const courses = [...new Set(books.map((b) => b.course))];
-      for (const c of courses) {
-        const opt = document.createElement("option");
-        opt.value = c;
-        opt.textContent = c;
-        filterEl.appendChild(opt);
-      }
-
+    document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>{
+      view=btn.dataset.view;
+      document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-pressed",String(x===btn)));
       render();
-      loadViews();
+    }));
+    searchEl.addEventListener("input",render);
+    filterEl.addEventListener("change",render);
+    sortEl.addEventListener("change",render);
+    async function init() {
+      loadSaved();
+      try {
+        const res = await fetch("./books.json",{cache:"no-store"});
+        if (!res.ok) throw new Error("Catalog unavailable");
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error("Invalid catalog");
+        books = data;
+      } catch {
+        books = FALLBACK_BOOKS;
+      }
+      setupFilters(); render();
     }
-
-    searchEl.addEventListener("input", render);
-    filterEl.addEventListener("change", render);
     init();
   </script>
 </body>

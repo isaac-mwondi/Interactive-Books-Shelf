@@ -1,0 +1,26 @@
+[
+  {
+    "id": "control-systems-engineering",
+    "title": "Engineering Control Systems: Interactive 3D Book",
+    "course": "Control Systems Engineering",
+    "level": "Undergraduate",
+    "url": "https://isaac-mwondi.github.io/Control-Systems-3D-Book/",
+    "updated_at": "2026-12"
+  },
+  {
+    "id": "electrical-engineering-principles",
+    "title": "Electrical Engineering Principles: Interactive Book",
+    "course": "Electrical Engineering Principles",
+    "level": "Undergraduate",
+    "url": "https://isaac-mwondi.github.io/Electrical-Engineering-Principles-Interactive-Book/",
+    "updated_at": "2026-12"
+  },
+  {
+    "id": "circuits-and-electronics-i",
+    "title": "Circuits and Electronics I: Interactive Book",
+    "course": "Circuits and Electronics I",
+    "level": "Undergraduate",
+    "url": "https://isaac-mwondi.github.io/Circuits---Electronics-I/",
+    "updated_at": "2026-12"
+  }
+]

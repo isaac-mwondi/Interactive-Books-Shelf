@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interactive Engineering Library</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #14181f;
+      --muted: #526071;
+      --border: #d9e0e8;
+      --accent: #0f4c81;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    header { margin-bottom: 1.5rem; }
+    h1 { margin: 0 0 0.25rem; font-size: 1.75rem; }
+    .subtitle { margin: 0; color: var(--muted); }
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    input, select {
+      padding: 0.6rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    input { flex: 1 1 240px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; }
+    .title { margin: 0 0 0.5rem; font-size: 1.1rem; }
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    a.btn {
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Interactive Engineering Library</h1>
+      <p class="subtitle">Proof-of-concept shelf linking standalone GitHub Pages textbooks.</p>
+    </header>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search by title or topic..." />
+      <select id="courseFilter" aria-label="Filter by course">
+        <option value="">All courses</option>
+      </select>
+    </div>
+
+    <main id="grid" class="grid"></main>
+  </div>
+
+  <script>
+    const API_BASE = ""; // Add your Cloudflare Worker URL in Step 3
+
+    let books = [];
+    let counts = {};
+
+    const gridEl = document.getElementById("grid");
+    const searchEl = document.getElementById("search");
+    const filterEl = document.getElementById("courseFilter");
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      const course = filterEl.value;
+
+      const filtered = books.filter((b) => {
+        const matchesCourse = !course || b.course === course;
+        const matchesQuery =
+          !q ||
+          b.title.toLowerCase().includes(q) ||
+          b.course.toLowerCase().includes(q);
+        return matchesCourse && matchesQuery;
+      });
+
+      gridEl.innerHTML = filtered.map((b) => {
+        const views = counts[b.id] ?? "—";
+        return `
+          <article class="card">
+            <div>
+              <div class="meta">${b.course} · ${b.level}</div>
+              <h2 class="title">${b.title}</h2>
+            </div>
+            <div class="footer">
+              <span>Views: <strong id="views-${b.id}">${views}</strong></span>
+              <a class="btn" href="${b.url}" target="_blank" rel="noopener" data-book-id="${b.id}">
+                Open book
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("") || "<p>No matching books.</p>";
+    }
+
+    async function loadViews() {
+      if (!API_BASE || !books.length) return;
+      const ids = books.map((b) => b.id).join(",");
+      try {
+        const res = await fetch(`${API_BASE}/api/views?ids=${encodeURIComponent(ids)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        counts = data.counts || {};
+        render();
+      } catch {
+        // Keep "—" fallback if offline or slow
+      }
+    }
+
+    gridEl.addEventListener("click", (e) => {
+      const link = e.target.closest("a[data-book-id]");
+      if (!link || !API_BASE) return;
+      const id = link.dataset.bookId;
+      const guard = `viewed:${id}`;
+      if (sessionStorage.getItem(guard)) return;
+      sessionStorage.setItem(guard, "1");
+
+      fetch(`${API_BASE}/api/views`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id }),
+        keepalive: true
+      }).catch(() => {});
+    });
+
+    async function init() {
+      const res = await fetch("./books.json");
+      books = await res.json();
+
+      const courses = [...new Set(books.map((b) => b.course))];
+      for (const c of courses) {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        filterEl.appendChild(opt);
+      }
+
+      render();
+      loadViews();
+    }
+
+    searchEl.addEventListener("input", render);
+    filterEl.addEventListener("change", render);
+    init();
+  </script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 [
   {
     "id": "control-systems-engineering",
-    "title": "Engineering Control Systems: Interactive 3D Book",
+    "title": "Engineering Control Systems: Interactive Book",
     "course": "Control Systems Engineering",
     "level": "Undergraduate",
     "url": "https://isaac-mwondi.github.io/Control-Systems-3D-Book/",
@@ -16,7 +16,8 @@
       "Compensation",
       "Response"
     ],
-    "duration": "Self-paced"
+    "duration": "Self-paced",
+    "views": 0
   },
   {
     "id": "electrical-engineering-principles",
@@ -35,7 +36,8 @@
       "Magnetism",
       "Transformers"
     ],
-    "duration": "8 units"
+    "duration": "8 units",
+    "views": 0
   },
   {
     "id": "circuits-and-electronics-i",
@@ -54,6 +56,7 @@
       "Measurements",
       "Electronics"
     ],
-    "duration": "Undergraduate"
+    "duration": "Undergraduate",
+    "views": 0
   }
 ]

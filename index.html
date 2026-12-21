@@ -90,6 +90,35 @@
     .callout strong{font-size:17px}.callout p{margin:3px 0 0;color:var(--muted);font-size:13px}
     footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px}
     .footer-brand{font-weight:800;color:var(--teal)}
+    /* Student account and authentication */
+    .account-actions{display:flex;align-items:center;gap:9px}
+    .account-btn{border:1px solid #dce5df;background:#fff;color:var(--teal);border-radius:11px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer}
+    .account-btn.primary-account{background:var(--teal);border-color:var(--teal);color:#fff}
+    .account-btn:hover{filter:brightness(.96)}
+    .account-dialog{position:fixed;inset:0;z-index:50;background:rgba(13,34,33,.48);display:none;align-items:center;justify-content:center;padding:18px}
+    .account-dialog[aria-hidden="false"]{display:flex}
+    .account-panel{width:min(100%,440px);max-height:calc(100vh - 36px);overflow-y:auto;overflow-x:hidden;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:21px 23px;box-shadow:0 24px 80px #102c2b35;position:relative}
+    .account-close{position:absolute;right:17px;top:14px;border:0;background:transparent;color:var(--muted);font-size:25px;cursor:pointer}
+    .account-panel h2{font-size:23px;margin:3px 35px 3px 0}
+    .account-intro{font-size:12px;color:var(--muted);margin:0 0 10px}
+    .account-tabs{display:flex;gap:7px;margin:10px 0 12px}
+    .account-tab{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;color:var(--muted);font-weight:750;cursor:pointer}
+    .account-tab[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+    .account-form{display:grid;gap:8px}
+    .account-form label{font-size:11px;font-weight:750;color:var(--ink);display:grid;gap:4px}
+    /* The label layout must not override the browser hidden attribute. */
+    .account-form label[hidden]{display:none!important}
+    .account-form input{padding:9px 12px;font-size:13px}
+    .account-form .primary{justify-content:center;margin-top:2px;padding:10px 16px}
+    .account-message{font-size:12px;line-height:1.5;border-radius:10px;padding:10px 12px;margin-top:12px;display:none}
+    .account-message.show{display:block}.account-message.error{background:#fff0ed;color:#8d3524}.account-message.success{background:#edf4ed;color:#245c43}
+    .account-switch{font-size:12px;color:var(--muted);text-align:center;margin:13px 0 0}
+    .account-switch button{border:0;background:none;color:var(--teal);font-weight:800;cursor:pointer}
+    .account-profile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:15px 0}
+    .account-profile strong{display:block;font-size:17px;color:var(--teal)}
+    .account-profile span{font-size:12px;color:var(--muted)}
+    .account-note{font-size:10px;line-height:1.4;color:var(--muted);margin:8px 0 0}
+    @media(max-width:620px){.nav-right{gap:8px}.account-actions{gap:5px}.account-btn{padding:8px 9px;font-size:11px}.account-panel{padding:21px}}
     @media(max-width:850px){.hero{grid-template-columns:1fr .75fr;gap:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:620px){.shell{width:min(100% - 30px,520px)}.nav{height:65px}.nav-right .nav-link{display:none}.hero{display:block;padding:42px 0 25px}.hero-art{min-height:235px;margin-top:25px}.art-panel{height:220px}.art-title{font-size:25px}.floating{right:0;bottom:8px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:32px}.stat{padding:12px}.stat strong{font-size:19px}.stat span{font-size:10px}.section-head{align-items:start;flex-direction:column}.grid{grid-template-columns:1fr}.card{min-height:260px}.callout{align-items:flex-start;flex-direction:column;margin-bottom:42px}footer{flex-direction:column}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
@@ -102,7 +131,7 @@
       <a class="brand" href="#" aria-label="Imara Learning home">
         <span class="brand-mark">I</span><span>imara learning<small>interactive technical library</small></span>
       </a>
-      <div class="nav-right"><a class="nav-link" href="#library">Explore library</a><a class="nav-link" href="#about">About the hub</a></div>
+      <div class="nav-right"><a class="nav-link" href="#library">Explore library</a><a class="nav-link" href="#about">About the hub</a><div class="account-actions"><button class="account-btn" id="accountNavButton" type="button">Student login</button><button class="account-btn primary-account" id="registerNavButton" type="button">Create account</button></div></div>
     </nav>
 
     <main>
@@ -157,13 +186,43 @@
     <footer><span><span class="footer-brand">imara learning</span> · Interactive Technical Library</span><span>Built for the next generation of practical thinkers.</span></footer>
   </div>
 
+  <section class="account-dialog" id="accountDialog" aria-hidden="true" aria-label="Student account">
+    <div class="account-panel" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+      <button class="account-close" id="accountClose" type="button" aria-label="Close">×</button>
+      <div class="eyebrow">Imara student access</div>
+      <h2 id="accountTitle">Your learning account</h2>
+      <p class="account-intro" id="accountIntro">Sign in to your Imara Learning account.</p>
+      <div id="accountAuthArea">
+        <div class="account-tabs" role="group" aria-label="Account action">
+          <button class="account-tab" type="button" data-auth-tab="login" aria-pressed="true">Log in</button>
+          <button class="account-tab" type="button" data-auth-tab="register" aria-pressed="false">Register</button>
+        </div>
+        <form class="account-form" id="accountForm">
+          <label id="fullNameField" hidden>Full name<input id="accountFullName" type="text" autocomplete="name" maxlength="120" placeholder="Your full name"></label>
+          <label>Email address<input id="accountEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+          <label>Password<input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
+          <label id="confirmPasswordField" hidden>Confirm password<input id="accountConfirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter your password again"></label>
+          <button class="primary" id="accountSubmit" type="submit">Log in</button>
+        </form>
+        <p class="account-switch" id="forgotPasswordLine"><button type="button" id="forgotPasswordButton">Forgot your password?</button></p>
+      </div>
+      <div id="accountProfileArea" hidden>
+        <div class="account-profile"><strong id="profileDisplayName">Student</strong><span id="profileDisplayEmail"></span><p class="account-note" id="profileRole"></p></div>
+        <button class="primary" id="logoutButton" type="button">Log out</button>
+      </div>
+      <div class="account-message" id="accountMessage" role="status" aria-live="polite"></div>
+      <p class="account-note">Email verification is required for new accounts.</p>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     // Public browser configuration. Add the Supabase publishable (or legacy anon) key.
     // Never place a service_role or secret key in this file.
     const SUPABASE_URL = "https://mtydlerwwmozpbiligxc.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_UxHh4o5gWbH6JNVquQkqTg_NZorZSfX";
 
-    const FALLBACK_BOOKS = [{"id":"control-systems-engineering","title":"Engineering Control Systems: Interactive Book","course":"Control Systems Engineering","level":"Undergraduate","url":"https://isaac-mwondi.github.io/Control-Systems-3D-Book/","updated_at":"2026-12","description":"Model dynamic systems, analyse stability and design controllers through guided explanations and interactive demonstrations.","category":"Engineering","icon":"⌁","accent":"teal","topics":["Modelling","Stability","Compensation","Response"],"duration":"Self-paced"},{"id":"electrical-engineering-principles","title":"Electrical Engineering Principles: Interactive Book","course":"Electrical Engineering Principles","level":"Undergraduate","url":"https://isaac-mwondi.github.io/Electrical-Engineering-Principles-Interactive-Book/","updated_at":"2026-12","description":"Build strong foundations in electrical quantities, DC and AC circuits, magnetism, electrostatics and transformers.","category":"Electrical","icon":"ϟ","accent":"clay","topics":["DC circuits","AC theory","Magnetism","Transformers"],"duration":"8 units"},{"id":"circuits-and-electronics-i","title":"Circuits and Electronics I: Interactive Book","course":"Circuits and Electronics I","level":"Undergraduate","url":"https://isaac-mwondi.github.io/Circuits---Electronics-I/","updated_at":"2026-12","description":"Learn circuit fundamentals, electrical measurements and the practical analysis techniques used in electronics.","category":"Electrical","icon":"◉","accent":"gold","topics":["Circuit laws","Analysis","Measurements","Electronics"],"duration":"Undergraduate"}];
+    const FALLBACK_BOOKS = [{"id":"control-systems-engineering","title":"Engineering Control Systems: Interactive Book","course":"Control Systems Engineering","level":"Undergraduate","url":"https://isaac-mwondi.github.io/Control-Systems-3D-Book/","updated_at":"2026-12","description":"Model dynamic systems, analyse stability and design controllers through guided explanations and interactive demonstrations.","category":"Engineering","icon":"⌁","accent":"teal","topics":["Modelling","Stability","Compensation","Response"],"duration":"Self-paced"},{"id":"electrical-engineering-principles","title":"Electrical Engineering Principles: Interactive Book","course":"Electrical Engineering Principles","level":"Diploma","url":"https://isaac-mwondi.github.io/Electrical-Engineering-Principles-Interactive-Book/","updated_at":"2026-12","description":"Build strong foundations in electrical quantities, DC and AC circuits, magnetism, electrostatics and transformers.","category":"Electrical","icon":"ϟ","accent":"clay","topics":["DC circuits","AC theory","Magnetism","Transformers"],"duration":"8 units"},{"id":"circuits-and-electronics-i","title":"Circuits and Electronics I: Interactive Book","course":"Circuits and Electronics I","level":"Undergraduate","url":"https://isaac-mwondi.github.io/Circuits---Electronics-I/","updated_at":"2026-12","description":"Learn circuit fundamentals, electrical measurements and the practical analysis techniques used in electronics.","category":"Electrical","icon":"◉","accent":"gold","topics":["Circuit laws","Analysis","Measurements","Electronics"],"duration":"Undergraduate"}];
 
     const gridEl = document.getElementById("grid");
     const searchEl = document.getElementById("search");
@@ -302,6 +361,182 @@
       }
       setupFilters(); render();
     }
+    // Supabase student authentication. The publishable key is safe for browser use;
+    // database security must continue to be enforced by Supabase RLS and grants.
+    const accountDialog = document.getElementById("accountDialog");
+    const accountMessage = document.getElementById("accountMessage");
+    const accountForm = document.getElementById("accountForm");
+    const accountAuthArea = document.getElementById("accountAuthArea");
+    const accountProfileArea = document.getElementById("accountProfileArea");
+    let authMode = "login";
+    let authClient = null;
+    let currentSession = null;
+
+    function showAccountMessage(message, type="success") {
+      accountMessage.textContent = message;
+      accountMessage.className = `account-message show ${type}`;
+    }
+    function clearAccountMessage() {
+      accountMessage.textContent = "";
+      accountMessage.className = "account-message";
+    }
+    function openAccount(mode="login") {
+      accountDialog.setAttribute("aria-hidden","false");
+      document.body.style.overflow = "hidden";
+      clearAccountMessage();
+      if (currentSession) renderAccount(currentSession);
+      else setAuthMode(mode);
+      document.getElementById("accountClose").focus();
+    }
+    function closeAccount() {
+      accountDialog.setAttribute("aria-hidden","true");
+      document.body.style.overflow = "";
+    }
+    function setAuthMode(mode) {
+      authMode = mode;
+      accountAuthArea.hidden = false;
+      accountProfileArea.hidden = true;
+      document.querySelectorAll("[data-auth-tab]").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.authTab===mode)));
+      const registering = mode === "register";
+      document.getElementById("fullNameField").hidden = !registering;
+      document.getElementById("confirmPasswordField").hidden = !registering;
+      document.getElementById("accountFullName").required = registering;
+      document.getElementById("accountConfirmPassword").required = registering;
+      document.getElementById("accountPassword").autocomplete = registering ? "new-password" : "current-password";
+      document.getElementById("accountTitle").textContent = registering ? "Create your student account" : "Welcome back";
+      document.getElementById("accountIntro").textContent = registering ? "Enter your details to register." : "Log in to your Imara Learning student account.";
+      document.getElementById("accountSubmit").textContent = registering ? "Create student account" : "Log in";
+      document.getElementById("forgotPasswordLine").hidden = registering;
+      clearAccountMessage();
+    }
+    async function renderAccount(session) {
+      currentSession = session;
+      const user = session.user;
+      accountAuthArea.hidden = true;
+      accountProfileArea.hidden = false;
+      document.getElementById("accountTitle").textContent = "Student space";
+      document.getElementById("accountIntro").textContent = "Your Imara Learning account details.";
+      document.getElementById("profileDisplayEmail").textContent = user.email || "";
+      document.getElementById("profileDisplayName").textContent = user.user_metadata?.full_name || "Student";
+      document.getElementById("profileRole").textContent = "Student account";
+      try {
+        const {data,error} = await authClient.from("profiles").select("full_name,role").eq("id",user.id).maybeSingle();
+        if (!error && data) {
+          document.getElementById("profileDisplayName").textContent = data.full_name || user.user_metadata?.full_name || "Student";
+          document.getElementById("profileRole").textContent = `Account role: ${data.role || "student"}`;
+        }
+      } catch (error) { console.warn("Could not load student profile:",error); }
+    }
+    async function refreshAuthState() {
+      if (!authClient) return;
+      const {data} = await authClient.auth.getSession();
+      currentSession = data.session;
+      const signedIn = Boolean(currentSession);
+      document.getElementById("accountNavButton").textContent = signedIn ? "My account" : "Student login";
+      document.getElementById("registerNavButton").hidden = signedIn;
+      if (signedIn && accountDialog.getAttribute("aria-hidden")==="false") await renderAccount(currentSession);
+    }
+
+    if (window.supabase?.createClient && hasSupabaseConfig()) {
+      authClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+      authClient.auth.onAuthStateChange((event,session) => {
+        currentSession = session;
+        const signedIn = Boolean(session);
+        document.getElementById("accountNavButton").textContent = signedIn ? "My account" : "Student login";
+        document.getElementById("registerNavButton").hidden = signedIn;
+        if (event === "PASSWORD_RECOVERY") {
+          openAccount("login");
+          document.getElementById("accountTitle").textContent="Set a new password";
+          document.getElementById("accountIntro").textContent="Enter a new password for your account.";
+          document.getElementById("accountPassword").autocomplete="new-password";
+          document.getElementById("accountSubmit").textContent="Update password";
+        } else if (signedIn && accountDialog.getAttribute("aria-hidden")==="false" && !window.location.search.includes("reset-password=1")) {
+          setTimeout(()=>renderAccount(session),0);
+        }
+      });
+      refreshAuthState();
+    } else {
+      document.getElementById("accountNavButton").disabled = true;
+      document.getElementById("registerNavButton").disabled = true;
+      console.error("Supabase authentication library or public configuration is unavailable.");
+    }
+
+    document.getElementById("accountNavButton").addEventListener("click",()=>openAccount("login"));
+    document.getElementById("registerNavButton").addEventListener("click",()=>openAccount("register"));
+    document.getElementById("accountClose").addEventListener("click",closeAccount);
+    accountDialog.addEventListener("click",event=>{if(event.target===accountDialog)closeAccount();});
+    document.addEventListener("keydown",event=>{if(event.key==="Escape" && accountDialog.getAttribute("aria-hidden")==="false")closeAccount();});
+    document.querySelectorAll("[data-auth-tab]").forEach(button=>button.addEventListener("click",()=>setAuthMode(button.dataset.authTab)));
+
+    accountForm.addEventListener("submit",async event=>{
+      event.preventDefault();
+      clearAccountMessage();
+      if (!authClient) return showAccountMessage("Authentication is not available. Check your connection and reload the page.","error");
+      const email=document.getElementById("accountEmail").value.trim();
+      const password=document.getElementById("accountPassword").value;
+      const submit=document.getElementById("accountSubmit");
+      submit.disabled=true; submit.textContent="Please wait…";
+      try {
+        if (window.location.search.includes("reset-password=1")) {
+          if (password.length < 8) throw new Error("Use a password with at least 8 characters.");
+          const {error}=await authClient.auth.updateUser({password});
+          if (error) throw error;
+          history.replaceState({},document.title,window.location.pathname);
+          setAuthMode("login");
+          showAccountMessage("Your password has been updated. You can now log in with the new password.","success");
+          accountForm.reset();
+          return;
+        }
+        if (authMode === "register") {
+          const fullName=document.getElementById("accountFullName").value.trim();
+          const confirm=document.getElementById("accountConfirmPassword").value;
+          if (!fullName) throw new Error("Enter your full name.");
+          if (password.length < 8) throw new Error("Use a password with at least 8 characters.");
+          if (password !== confirm) throw new Error("The passwords do not match.");
+          const {data,error}=await authClient.auth.signUp({email,password,options:{data:{full_name:fullName},emailRedirectTo:window.location.origin+window.location.pathname}});
+          if (error) throw error;
+          if (data.session) {
+            showAccountMessage("Your account has been created and you are signed in.","success");
+            await renderAccount(data.session);
+          } else {
+            showAccountMessage("Registration received. Check your inbox for the verification email, then follow its link to activate your account.","success");
+            accountForm.reset();
+          }
+        } else {
+          const {data,error}=await authClient.auth.signInWithPassword({email,password});
+          if (error) throw error;
+          await renderAccount(data.session);
+          showAccountMessage("You are signed in.","success");
+        }
+      } catch(error) { showAccountMessage(error.message || "The request could not be completed. Please try again.","error"); }
+      finally { submit.disabled=false; submit.textContent=authMode==="register"?"Create student account":"Log in"; }
+    });
+
+    document.getElementById("forgotPasswordButton").addEventListener("click",async()=>{
+      clearAccountMessage();
+      const email=document.getElementById("accountEmail").value.trim();
+      if (!email) return showAccountMessage("Enter your email address first, then select Forgot your password.","error");
+      try {
+        const {error}=await authClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname+"?reset-password=1"});
+        if (error) throw error;
+        showAccountMessage("If an account exists for that address, a password-reset email will be sent. Follow the link in the email to continue.","success");
+      } catch(error) { showAccountMessage(error.message || "Could not request a password reset.","error"); }
+    });
+    document.getElementById("logoutButton").addEventListener("click",async()=>{
+      const {error}=await authClient.auth.signOut();
+      if (error) return showAccountMessage(error.message,"error");
+      currentSession=null; closeAccount(); await refreshAuthState();
+    });
+
+    // A recovery link returns with a recovery session; show the password-update form.
+    if (window.location.search.includes("reset-password=1")) {
+      openAccount("login");
+      document.getElementById("accountTitle").textContent="Set a new password";
+      document.getElementById("accountIntro").textContent="Enter a new password for your account.";
+      document.getElementById("accountPassword").autocomplete="new-password";
+      document.getElementById("accountSubmit").textContent="Update password";
+    }
+
     init();
   </script>
 </body>

@@ -47,7 +47,7 @@
     .art-note{position:relative;font-size:12px;color:var(--muted)}
     .floating{position:absolute;right:-7px;bottom:27px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 15px;box-shadow:var(--shadow);font-size:12px;color:var(--muted)}
     .floating strong{display:block;color:var(--ink);font-size:17px}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:5px 0 42px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:5px 0 42px}
     .stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 18px}
     .stat strong{font-size:23px;letter-spacing:-.04em;display:block;color:var(--teal)}
     .stat span{font-size:12px;color:var(--muted)}
@@ -79,6 +79,7 @@
     .topic{font-size:10px;color:#526b67;background:#f3f6f2;padding:5px 8px;border-radius:7px}
     .card-foot{border-top:1px solid #eff0ec;padding-top:13px;display:flex;align-items:center;justify-content:space-between;gap:10px}
     .duration{font-size:11px;color:var(--muted)}
+    .book-views{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);white-space:nowrap}.book-views .view-icon{font-size:13px;color:var(--teal2)}
     .open{font-size:12px;font-weight:800;color:var(--teal);text-decoration:none;white-space:nowrap}
     .open:hover{text-decoration:underline}
     .save{border:0;background:transparent;color:#81908d;cursor:pointer;font-size:19px;padding:3px 5px}
@@ -90,7 +91,7 @@
     footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px}
     .footer-brand{font-weight:800;color:var(--teal)}
     @media(max-width:850px){.hero{grid-template-columns:1fr .75fr;gap:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:620px){.shell{width:min(100% - 30px,520px)}.nav{height:65px}.nav-right .nav-link{display:none}.hero{display:block;padding:42px 0 25px}.hero-art{min-height:235px;margin-top:25px}.art-panel{height:220px}.art-title{font-size:25px}.floating{right:0;bottom:8px}.stats{gap:8px;margin-bottom:32px}.stat{padding:12px}.stat strong{font-size:19px}.stat span{font-size:10px}.section-head{align-items:start;flex-direction:column}.grid{grid-template-columns:1fr}.card{min-height:260px}.callout{align-items:flex-start;flex-direction:column;margin-bottom:42px}footer{flex-direction:column}}
+    @media(max-width:620px){.shell{width:min(100% - 30px,520px)}.nav{height:65px}.nav-right .nav-link{display:none}.hero{display:block;padding:42px 0 25px}.hero-art{min-height:235px;margin-top:25px}.art-panel{height:220px}.art-title{font-size:25px}.floating{right:0;bottom:8px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:32px}.stat{padding:12px}.stat strong{font-size:19px}.stat span{font-size:10px}.section-head{align-items:start;flex-direction:column}.grid{grid-template-columns:1fr}.card{min-height:260px}.callout{align-items:flex-start;flex-direction:column;margin-bottom:42px}footer{flex-direction:column}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
@@ -128,6 +129,7 @@
         <div class="stat"><strong id="bookCount">—</strong><span>Interactive books</span></div>
         <div class="stat"><strong id="courseCount">—</strong><span>Technical subjects</span></div>
         <div class="stat"><strong id="savedCount">0</strong><span>Saved to your list</span></div>
+        <div class="stat"><strong id="totalViews">0</strong><span>Total views across the library</span></div>
       </section>
 
       <section class="library" id="library">
@@ -156,18 +158,33 @@
   </div>
 
   <script>
-    const FALLBACK_BOOKS = [{"id": "control-systems-engineering", "title": "Engineering Control Systems: Interactive 3D Book", "course": "Control Systems Engineering", "level": "Undergraduate", "url": "https://isaac-mwondi.github.io/Control-Systems-3D-Book/", "updated_at": "2026-12", "description": "Model dynamic systems, analyse stability and design controllers through guided explanations and interactive demonstrations.", "category": "Engineering", "icon": "⌁", "accent": "teal", "topics": ["Modelling", "Stability", "Compensation", "Response"], "duration": "Self-paced"}, {"id": "electrical-engineering-principles", "title": "Electrical Engineering Principles: Interactive Book", "course": "Electrical Engineering Principles", "level": "Undergraduate", "url": "https://isaac-mwondi.github.io/Electrical-Engineering-Principles-Interactive-Book/", "updated_at": "2026-12", "description": "Build strong foundations in electrical quantities, DC and AC circuits, magnetism, electrostatics and transformers.", "category": "Electrical", "icon": "ϟ", "accent": "clay", "topics": ["DC circuits", "AC theory", "Magnetism", "Transformers"], "duration": "8 units"}, {"id": "circuits-and-electronics-i", "title": "Circuits and Electronics I: Interactive Book", "course": "Circuits and Electronics I", "level": "Undergraduate", "url": "https://isaac-mwondi.github.io/Circuits---Electronics-I/", "updated_at": "2026-12", "description": "Learn circuit fundamentals, electrical measurements and the practical analysis techniques used in electronics.", "category": "Electrical", "icon": "◉", "accent": "gold", "topics": ["Circuit laws", "Analysis", "Measurements", "Electronics"], "duration": "Undergraduate"}];
+    // Public browser configuration. Add the Supabase publishable (or legacy anon) key.
+    // Never place a service_role or secret key in this file.
+    const SUPABASE_URL = "https://mtydlerwwmozpbiligxc.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_UxHh4o5gWbH6JNVquQkqTg_NZorZSfX";
+
+    const FALLBACK_BOOKS = [{"id":"control-systems-engineering","title":"Engineering Control Systems: Interactive Book","course":"Control Systems Engineering","level":"Undergraduate","url":"https://isaac-mwondi.github.io/Control-Systems-3D-Book/","updated_at":"2026-12","description":"Model dynamic systems, analyse stability and design controllers through guided explanations and interactive demonstrations.","category":"Engineering","icon":"⌁","accent":"teal","topics":["Modelling","Stability","Compensation","Response"],"duration":"Self-paced"},{"id":"electrical-engineering-principles","title":"Electrical Engineering Principles: Interactive Book","course":"Electrical Engineering Principles","level":"Undergraduate","url":"https://isaac-mwondi.github.io/Electrical-Engineering-Principles-Interactive-Book/","updated_at":"2026-12","description":"Build strong foundations in electrical quantities, DC and AC circuits, magnetism, electrostatics and transformers.","category":"Electrical","icon":"ϟ","accent":"clay","topics":["DC circuits","AC theory","Magnetism","Transformers"],"duration":"8 units"},{"id":"circuits-and-electronics-i","title":"Circuits and Electronics I: Interactive Book","course":"Circuits and Electronics I","level":"Undergraduate","url":"https://isaac-mwondi.github.io/Circuits---Electronics-I/","updated_at":"2026-12","description":"Learn circuit fundamentals, electrical measurements and the practical analysis techniques used in electronics.","category":"Electrical","icon":"◉","accent":"gold","topics":["Circuit laws","Analysis","Measurements","Electronics"],"duration":"Undergraduate"}];
+
     const gridEl = document.getElementById("grid");
     const searchEl = document.getElementById("search");
     const filterEl = document.getElementById("courseFilter");
     const sortEl = document.getElementById("sort");
     const savedKey = "imara-learning-saved-v1";
+    const visitorKey = "imara-learning-visitor-v1";
+    let viewCounts = {};
     let books = [];
     let view = "all";
     let saved = new Set();
+    let connectedToSupabase = false;
 
     function safeText(value) {
       return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    }
+    function hasSupabaseConfig() {
+      return SUPABASE_URL.startsWith("https://") && SUPABASE_PUBLISHABLE_KEY && !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_YOUR_");
+    }
+    function apiHeaders(extra={}) {
+      return {"apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":`Bearer ${SUPABASE_PUBLISHABLE_KEY}`, ...extra};
     }
     function loadSaved() {
       try { saved = new Set(JSON.parse(localStorage.getItem(savedKey) || "[]")); }
@@ -177,25 +194,35 @@
       try { localStorage.setItem(savedKey, JSON.stringify([...saved])); } catch {}
       updateStats();
     }
+    function getVisitorId() {
+      try {
+        let id = localStorage.getItem(visitorKey);
+        if (!id) { id = crypto.randomUUID(); localStorage.setItem(visitorKey,id); }
+        return id;
+      } catch { return crypto.randomUUID(); }
+    }
     function updateStats() {
       document.getElementById("bookCount").textContent = books.length;
       document.getElementById("heroCount").textContent = String(books.length).padStart(2,"0");
       document.getElementById("courseCount").textContent = new Set(books.map(b=>b.course)).size;
       document.getElementById("savedCount").textContent = saved.size;
       document.getElementById("savedChipCount").textContent = saved.size ? `(${saved.size})` : "";
+      const total = books.reduce((sum,b)=>sum+(Number(viewCounts[b.id])||0),0);
+      document.getElementById("totalViews").textContent = connectedToSupabase ? total.toLocaleString() : "—";
     }
     function makeCard(b) {
       const isSaved = saved.has(b.id);
+      const views = connectedToSupabase ? (Number(viewCounts[b.id])||0).toLocaleString() : "—";
       return `<article class="card" data-accent="${safeText(b.accent || "teal")}">
         <div class="card-top"><div class="book-icon" aria-hidden="true">${safeText(b.icon || "▤")}</div><span class="level">${safeText(b.level || "Self-paced")}</span></div>
         <h3>${safeText(b.title)}</h3><p>${safeText(b.description || "Explore this interactive technical course and build practical understanding.")}</p>
         <div class="topics">${(b.topics || []).slice(0,4).map(t=>`<span class="topic">${safeText(t)}</span>`).join("")}</div>
         <div class="card-foot"><span class="duration">${safeText(b.duration || b.category || b.course)}</span>
-          <span style="display:flex;align-items:center;gap:12px"><button class="save" type="button" data-save="${safeText(b.id)}" aria-label="${isSaved?"Remove from":"Save to"} saved books" aria-pressed="${isSaved}" title="${isSaved?"Remove saved book":"Save book"}">${isSaved?"♥":"♡"}</button><a class="open" href="${safeText(b.url)}" target="_blank" rel="noopener noreferrer">Open book ↗</a></span>
+          <span style="display:flex;align-items:center;gap:12px"><span class="book-views" title="Centralised book views across visitors"><span class="view-icon" aria-hidden="true">◉</span>${views} views</span><button class="save" type="button" data-save="${safeText(b.id)}" aria-label="${isSaved?"Remove from":"Save to"} saved books" aria-pressed="${isSaved}" title="${isSaved?"Remove saved book":"Save book"}">${isSaved?"♥":"♡"}</button><a class="open" href="${safeText(b.url)}" target="_blank" rel="noopener noreferrer" data-book-id="${safeText(b.id)}">Open book ↗</a></span>
         </div>
       </article>`;
     }
-    function render() {
+    function getVisibleBooks() {
       const q = searchEl.value.trim().toLowerCase();
       const course = filterEl.value;
       let result = books.filter(b => {
@@ -203,15 +230,52 @@
         return (!q || corpus.includes(q)) && (!course || b.course === course) && (view !== "saved" || saved.has(b.id));
       });
       result.sort((a,b)=>sortEl.value==="recent" ? String(b.updated_at||"").localeCompare(String(a.updated_at||"")) : a.title.localeCompare(b.title));
+      return result;
+    }
+    function render() {
+      const result = getVisibleBooks();
       gridEl.innerHTML = result.length ? result.map(makeCard).join("") : `<div class="empty"><strong>No books found</strong>Try another search, subject or library view.</div>`;
       document.getElementById("resultCount").textContent = `${result.length} ${result.length===1?"book":"books"} shown`;
       updateStats();
     }
     function setupFilters() {
-      const courses = [...new Set(books.map(b=>b.course))].sort();
-      courses.forEach(c=>{const opt=document.createElement("option");opt.value=c;opt.textContent=c;filterEl.appendChild(opt);});
+      filterEl.innerHTML = '<option value="">All subjects</option>';
+      [...new Set(books.map(b=>b.course).filter(Boolean))].sort().forEach(c=>{const opt=document.createElement("option");opt.value=c;opt.textContent=c;filterEl.appendChild(opt);});
+    }
+    async function loadCatalogue() {
+      if (!hasSupabaseConfig()) throw new Error("Supabase public key has not been configured");
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/books?select=id,title,course,description,url,category,level,updated_at,is_published&is_published=eq.true&order=title.asc`, {headers:apiHeaders()});
+      if (!response.ok) throw new Error(`Catalogue request failed (${response.status})`);
+      const remote = await response.json();
+      if (!Array.isArray(remote)) throw new Error("Unexpected catalogue response");
+      const extras = new Map(FALLBACK_BOOKS.map(b=>[b.id,b]));
+      return remote.map(row=>({...extras.get(row.id),...row}));
+    }
+    async function loadViews() {
+      if (!hasSupabaseConfig()) return;
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_book_view_counts`, {method:"POST",headers:apiHeaders({"Content-Type":"application/json"}),body:"{}"});
+      if (!response.ok) throw new Error(`View statistics request failed (${response.status})`);
+      const rows = await response.json();
+      viewCounts = {};
+      for (const row of rows) viewCounts[row.book_id] = Number(row.total_views)||0;
+      connectedToSupabase = true;
+    }
+    async function recordCentralView(bookId) {
+      if (!hasSupabaseConfig()) return;
+      try {
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/record_book_view`, {
+          method:"POST", headers:apiHeaders({"Content-Type":"application/json"}),
+          body:JSON.stringify({p_book_id:bookId,p_visitor_id:getVisitorId()}), keepalive:true
+        });
+        if (!response.ok) throw new Error(`View recording failed (${response.status})`);
+        // Refresh aggregate counts after the server applies its 15-minute rule.
+        await loadViews();
+        render();
+      } catch (error) { console.warn("Could not record central book view:",error); }
     }
     gridEl.addEventListener("click", e => {
+      const openLink = e.target.closest("a.open");
+      if (openLink) { recordCentralView(openLink.dataset.bookId); return; }
       const btn = e.target.closest("[data-save]");
       if (!btn) return;
       const id = btn.dataset.save;
@@ -229,13 +293,12 @@
     async function init() {
       loadSaved();
       try {
-        const res = await fetch("./books.json",{cache:"no-store"});
-        if (!res.ok) throw new Error("Catalog unavailable");
-        const data = await res.json();
-        if (!Array.isArray(data)) throw new Error("Invalid catalog");
-        books = data;
-      } catch {
-        books = FALLBACK_BOOKS;
+        books = await loadCatalogue();
+        await loadViews();
+      } catch (error) {
+        console.warn("Supabase connection is not ready; showing the local catalogue.",error);
+        if (!books.length) books = FALLBACK_BOOKS;
+        connectedToSupabase = false;
       }
       setupFilters(); render();
     }

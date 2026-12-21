@@ -207,11 +207,10 @@
         <p class="account-switch" id="forgotPasswordLine"><button type="button" id="forgotPasswordButton">Forgot your password?</button></p>
       </div>
       <div id="accountProfileArea" hidden>
-        <div class="account-profile"><strong id="profileDisplayName">Student</strong><span id="profileDisplayEmail"></span><p class="account-note" id="profileRole"></p></div>
+        <div class="account-profile"><strong id="profileDisplayName">Student</strong><span id="profileDisplayEmail"></span><p class="account-note" id="profileRole"></p><p class="account-note" id="profileVerification"></p></div>
         <button class="primary" id="logoutButton" type="button">Log out</button>
       </div>
       <div class="account-message" id="accountMessage" role="status" aria-live="polite"></div>
-      <p class="account-note">Email verification is required for new accounts.</p>
     </div>
   </section>
 
@@ -419,6 +418,8 @@
       document.getElementById("profileDisplayEmail").textContent = user.email || "";
       document.getElementById("profileDisplayName").textContent = user.user_metadata?.full_name || "Student";
       document.getElementById("profileRole").textContent = "Student account";
+      const verificationStatus = document.getElementById("profileVerification");
+      verificationStatus.textContent = user.email_confirmed_at ? "Email verified" : "Email not yet verified";
       try {
         const {data,error} = await authClient.from("profiles").select("full_name,role").eq("id",user.id).maybeSingle();
         if (!error && data) {

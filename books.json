@@ -23,7 +23,7 @@
     "id": "electrical-engineering-principles",
     "title": "Electrical Engineering Principles: Interactive Book",
     "course": "Electrical Engineering Principles",
-    "level": "Undergraduate",
+    "level": "Diploma",
     "url": "https://isaac-mwondi.github.io/Electrical-Engineering-Principles-Interactive-Book/",
     "updated_at": "2026-12",
     "description": "Build strong foundations in electrical quantities, DC and AC circuits, magnetism, electrostatics and transformers.",
@@ -57,6 +57,26 @@
       "Electronics"
     ],
     "duration": "Undergraduate",
+    "views": 0
+  },
+  {
+    "id": "materials-science",
+    "title": "Materials Science: Interactive Book",
+    "course": "Materials Science",
+    "level": "Undergraduate",
+    "url": "https://isaac-mwondi.github.io/Material-Science-Interactive-Book/",
+    "updated_at": "2026-12",
+    "description": "Explore the structure, properties, processing and selection of engineering materials through interactive explanations, simulations and assessment activities.",
+    "category": "Engineering",
+    "icon": "⬡",
+    "accent": "clay",
+    "topics": [
+      "Atomic structure",
+      "Metallurgy",
+      "Material testing",
+      "Corrosion and composites"
+    ],
+    "duration": "12 chapters",
     "views": 0
   }
 ]
